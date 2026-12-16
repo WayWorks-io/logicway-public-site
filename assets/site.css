@@ -1,5 +1,5 @@
 /* Shared by index.html and wayworks.html.
-   Charcoal and grey, one type family, light and dark from the visitor's system setting.
+   Charcoal and grey, one type family, light and dark: the visitor's system setting, or their choice with the switch.
    Every text colour meets WCAG AA (4.5:1) on the ground it is used on. */
 
 @font-face {
@@ -27,7 +27,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #161616;
     --bg-2: #1b1b1b;
     --panel: #262626;
@@ -40,6 +40,21 @@
     --glow: rgba(255, 255, 255, 0.07);
     color-scheme: dark;
   }
+}
+
+/* The same dark values, chosen with the switch. Keep the two blocks equal. */
+:root[data-theme="dark"] {
+  --bg: #161616;
+  --bg-2: #1b1b1b;
+  --panel: #262626;
+  --fg: #e8e8e8;
+  --fg-strong: #ffffff;
+  --muted: #a3a3a3;
+  --label: #bdbdbd;
+  --line: #2a2a2a;
+  --line-strong: #4a4a4a;
+  --glow: rgba(255, 255, 255, 0.07);
+  color-scheme: dark;
 }
 
 /* Base */
@@ -69,10 +84,22 @@ a:hover { color: var(--fg-strong); }
 .site-header, main, .site-footer { width: 100%; max-width: 864px; margin-inline: auto; padding-inline: 32px; }
 main { flex: 1; padding-block: 72px 80px; }
 
-.site-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 28px 0; }
+.site-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 28px 0; }
 .brand { display: inline-flex; align-items: center; gap: 0.317em; color: var(--fg-strong); font-size: 20px; font-weight: 600; letter-spacing: -0.022em; text-decoration: none; }
 .brand svg { width: 1.067em; height: 1.067em; flex: none; }
-.status { border: 1px solid var(--line-strong); border-radius: 4px; padding: 5px 11px; color: var(--label); font-size: 13px; font-weight: 500; line-height: 1.4; }
+.status { margin-left: auto; border: 1px solid var(--line-strong); border-radius: 4px; padding: 5px 11px; color: var(--label); font-size: 13px; font-weight: 500; line-height: 1.4; }
+
+.theme-toggle { display: none; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; color: var(--label); cursor: pointer; }
+.js .theme-toggle { display: grid; }
+.theme-toggle:hover { background: var(--panel); color: var(--fg-strong); }
+.theme-toggle svg { grid-area: 1 / 1; width: 16px; height: 16px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
 
 /* Opening */
 h1 { max-width: 18em; color: var(--fg-strong); font-size: clamp(34px, 6vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
@@ -91,6 +118,9 @@ code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; back
 
 @media (max-width: 640px) {
   .site-header, main, .site-footer { padding-inline: 20px; }
+  .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .brand { justify-self: start; }
+  .status { grid-row: 2; grid-column: 1 / -1; justify-self: start; margin-left: 0; }
   main { padding-block: 48px 56px; }
   .rows { margin-top: 48px; }
   .row { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
