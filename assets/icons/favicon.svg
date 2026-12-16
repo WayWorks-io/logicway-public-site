@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Favicon: drawn on a 32 grid so every edge lands on a pixel at 16 and 32 px.
+       Stem 5 wide, y 3-29; two equal bars 16 long, 4 thick, at y 10-14 and 18-22 (overshoot 7, gap 4).
+       Follows the OS theme; the fallback colour is for browsers that ignore the media query. -->
+  <style>
+    path { fill: #0A0A0A; }
+    @media (prefers-color-scheme: dark) { path { fill: #FFFFFF; } }
+  </style>
+  <path d="M6 3h5v7h16v4H11v4h16v4H11v7H6z"/>
+</svg>
