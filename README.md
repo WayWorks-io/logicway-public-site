@@ -1,14 +1,13 @@
 # logicway-public-site
 
-The pre-release landing pages for LogicWay and WayWorks, served by GitHub Pages. Plain HTML, one stylesheet and one
+The pre-release landing page for LogicWay, served by GitHub Pages at <https://www.logicway.io/>. Plain HTML, one stylesheet and one
 small script, with no build step.
 
 | Path | What it is |
 |---|---|
 | `index.html` | LogicWay |
-| `wayworks.html` | About WayWorks, the company |
-| `assets/site.css` | Colours, type and layout for both pages, light and dark |
-| `assets/theme.js` | The light and dark switch; without it the pages follow the system setting |
+| `assets/site.css` | Colours, type and layout, light and dark |
+| `assets/theme.js` | The light and dark switch; without it the page follows the system setting |
 | `assets/fonts/` | Inter, self-hosted under the SIL Open Font License (`OFL.txt`) |
 | `assets/icons/`, `favicon.ico` | The LogicWay icon |
 | `CNAME` | The domain GitHub Pages serves the site at |
