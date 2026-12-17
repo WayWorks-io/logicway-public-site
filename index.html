@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogicWay: Unified Workflow and Durable Execution Engine</title>
+<meta name="description" content="We run your business logic the way a database runs your SQL. LogicWay is a unified workflow and durable execution engine. Coming soon.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LogicWay">
+<meta property="og:title" content="LogicWay: Unified Workflow and Durable Execution Engine">
+<meta property="og:description" content="We run your business logic the way a database runs your SQL.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 8h8v11h34v7H20v12h34v7H20v11h-8z"/></svg><span>LogicWay</span></a>
+  <p class="status">Coming soon · Fair Source (FSL-1.1-MIT)</p>
+  <button class="theme-toggle" type="button" aria-label="Switch theme">
+    <svg class="moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg>
+    <svg class="sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg>
+  </button>
+</header>
+
+<main>
+  <h1>We run your business logic the way a database runs your SQL.</h1>
+  <p class="lead">A database processes data using SQL, a query language. LogicWay runs business logic using <code>jq</code>, also a query language.</p>
+
+  <div class="rows">
+    <section class="row">
+      <h2>Problem</h2>
+      <p>AI agents now generate logic and call business systems. A workflow can execute reliably and still carry out an unauthorized action. The execution boundary must enforce what generated logic is allowed to do.</p>
+    </section>
+
+    <section class="row">
+      <h2>Solution</h2>
+      <p>LogicWay is a unified workflow and durable execution engine built on a Multi-WAL architecture. Its logic agents run within Logic Enclave, an application-level Sealed Harvard Architecture.</p>
+    </section>
+
+    <section class="row">
+      <h2>What customers get</h2>
+      <ul>
+        <li>Capability-sealed isolation</li>
+        <li>Deterministic Multi-WAL replay</li>
+        <li>Deterministic Plain-English auditability</li>
+        <li>Native Rust execution</li>
+      </ul>
+    </section>
+
+    <section class="row">
+      <h2>Engineering and verification</h2>
+      <div>
+        <p>We have built the connector framework and the logic processor (parser, compiler, compiler-generated key dictionary and routing algorithm) in Rust and Java, plus a plain-English decompiler, a replay debugger and Studio.</p>
+        <p>Verification is built into the repository: differential testing, fault injection and other correctness checks. A formal proof of the whole engine remains a goal.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 WayWorks, Inc.</span>
+  <a href="wayworks.html">About WayWorks</a>
+</footer>
+</body>
+</html>
